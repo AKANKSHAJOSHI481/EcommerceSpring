@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface iproductGateway {
     List<productDTO> getAllProducts() throws IOException;
+    productDTO getProductById(Long Id) throws IOException;
 }

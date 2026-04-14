@@ -4,6 +4,7 @@ import com.example.ecommercespring.DTO.categoryDTO;
 import com.example.ecommercespring.service.fakeStoreCategoryService;
 import com.example.ecommercespring.service.iCategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,8 +22,9 @@ public class categoryController {
     }
 
     @GetMapping
-    public List<categoryDTO> getAllCategory() throws IOException {
-        return this.categoryService.getAllCategories();
+    public ResponseEntity<List<categoryDTO>> getAllCategory() throws IOException {
+        List<categoryDTO> response =  this.categoryService.getAllCategories();
+        return ResponseEntity.ok(response);
     }
 
 

@@ -31,4 +31,19 @@ public class FakeStoreProductGateway implements iproductGateway{
                         .build()
         ).toList();
     }
+
+    @Override
+    public productDTO getProductById(Long Id) throws IOException {
+        FakeStoreProductResponseDTO response = this.fakeStoreCategoryAPI.getFakeProductById(Id).execute().body();
+        if(response == null){
+            throw new IOException("Unable to fetch Fake Store Product by Id");
+        }
+        return productDTO.builder()
+                .id(response.getId())
+                .title(response.getTitle())
+                .price(response.getPrice())
+                .description(response.getDescription())
+                .category(response.getCategory())
+                .build();
+    }
 }
