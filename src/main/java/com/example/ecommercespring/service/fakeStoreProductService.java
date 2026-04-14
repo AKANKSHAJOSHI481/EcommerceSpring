@@ -23,4 +23,9 @@ public class fakeStoreProductService implements iProductService{
     public productDTO getProductbyId(Long id) throws IOException {
         return this.productGateway.getProductById(id);
     }
+
+    @Override
+    public productDTO createProduct(productDTO body) throws IOException {
+        return this.productGateway.createProduct(body);
+    }
 }

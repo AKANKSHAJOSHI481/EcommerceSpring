@@ -15,4 +15,5 @@ public class productDTO {
     private Double price;
     private String description;
     private String category;
+    private String image;
 }

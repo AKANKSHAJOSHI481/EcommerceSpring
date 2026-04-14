@@ -46,4 +46,15 @@ public class FakeStoreProductGateway implements iproductGateway{
                 .category(response.getCategory())
                 .build();
     }
+
+    @Override
+    public productDTO createProduct(productDTO product) throws IOException {
+        productDTO response = this.fakeStoreCategoryAPI.createProduct(product).execute().body();
+        if(response == null){
+            throw new IOException("Unable to create a new product");
+        }
+        return response;
+    }
+
+
 }
