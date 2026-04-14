@@ -1,0 +1,21 @@
+package com.example.ecommercespring.service;
+
+import com.example.ecommercespring.DTO.productDTO;
+import com.example.ecommercespring.gateway.iproductGateway;
+import org.springframework.stereotype.Service;
+
+import java.io.IOException;
+import java.util.List;
+
+@Service
+public class fakeStoreProductService implements iProductService{
+    public fakeStoreProductService(iproductGateway productGateway) {
+        this.productGateway = productGateway;
+    }
+
+    private final iproductGateway productGateway;
+    @Override
+    public List<productDTO> getAllProducts() throws IOException {
+        return this.productGateway.getAllProducts();
+    }
+}
